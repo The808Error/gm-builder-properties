@@ -1,6 +1,5 @@
 local modelPropertyBlocked = CreateConVar( "builder_properties_block_setmodel", 0, { FCVAR_ARCHIVE } )
 
-
 local function createPrompt( title, submitCallback )
     local frame = vgui.Create( "DFrame" )
 
