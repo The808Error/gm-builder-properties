@@ -14,28 +14,31 @@ properties.Add( "builder_copy", {
     MenuOpen = function( _, menu, ent )
         local subMenu = menu:AddSubMenu()
 
+        local mdl = ent:GetModel()
+        local mat = ent:GetMaterial()
+
+        if not mat or mat == "" then
+            mat = ent:GetMaterials()[1]
+        end
+
+        local clr = ent:GetColor()
+        local class = ent:GetClass()
+
+
         -- Model
         subMenu:AddOption( "Model", function()
-            SetClipboardText( ent:GetModel() )
-
+            SetClipboardText( mdl )
+            
         end ):SetIcon( "icon16/shape_handles.png" )
 
         -- Material
         subMenu:AddOption( "Material", function()
-            local mat = ent:GetMaterial()
-
-            if #mat == 0 then
-                mat = ent:GetMaterials()[1]
-            end
-
             SetClipboardText( mat )
 
         end ):SetIcon( "icon16/image.png" )
 
         -- Color
         subMenu:AddOption( "Color", function()
-            local clr = ent:GetColor()
-
             SetClipboardText( string.format( "%d, %d, %d, %d", clr.r, clr.g, clr.b, clr.a ) )
 
         end ):SetIcon( "icon16/paintbrush.png" )
@@ -45,7 +48,7 @@ properties.Add( "builder_copy", {
 
         -- Class
         subMenu:AddOption( "Class", function()
-            SetClipboardText( ent:GetClass() )
+            SetClipboardText( class )
 
         end ):SetIcon( "icon16/information.png" )
     end
