@@ -76,6 +76,8 @@ properties.Add( "builder_set", {
 
         -- Color
         subMenu:AddOption( "Color", function()
+            if not IsValid( ent ) then return end
+            
             local frame = vgui.Create( "DFrame" )
             frame:SetSize( 260, 290 )
             frame:Center()
@@ -108,6 +110,7 @@ properties.Add( "builder_set", {
     Receive = function( self, _, ply )
         local ent = net.ReadEntity()
 
+        if not ent:IsValid() then return end
         if not properties.CanBeTargeted( ent, ply ) then return end
         if not self:Filter( ent, ply ) then return end
 
