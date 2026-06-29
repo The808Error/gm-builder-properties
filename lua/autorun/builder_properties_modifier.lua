@@ -31,6 +31,8 @@ properties.Add( "builder_set", {
     MenuLabel = "Set Properties",
     MenuIcon = "icon16/cog.png",
 
+    Action = function() end,
+
     Order = 603,
 
     Filter = function( _, ent, ply )

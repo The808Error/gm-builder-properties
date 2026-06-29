@@ -5,6 +5,8 @@ properties.Add( "builder_copy", {
     Order = 602,
     PrependSpacer = true,
 
+    Action = function() end,
+
     Filter = function( _, ent )
         return not ( ent:IsPlayer() or ent:IsNPC() )
     end,
