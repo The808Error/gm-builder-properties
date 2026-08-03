@@ -14,6 +14,8 @@ properties.Add( "builder_copy", {
     MenuOpen = function( _, menu, ent )
         local subMenu = menu:AddSubMenu()
 
+        ent = ent.AttachedEntity or ent -- Get effect entity if present
+
         local mdl = ent:GetModel()
         local mat = ent:GetMaterial()
 
