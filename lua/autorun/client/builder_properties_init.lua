@@ -28,7 +28,7 @@ properties.Add( "builder_copy", {
         -- Model
         subMenu:AddOption( "Model", function()
             SetClipboardText( mdl )
-            
+
         end ):SetIcon( "icon16/shape_handles.png" )
 
         -- Material
