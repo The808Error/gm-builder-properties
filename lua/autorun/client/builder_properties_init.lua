@@ -8,7 +8,7 @@ properties.Add( "builder_copy", {
     Action = function() end,
 
     Filter = function( _, ent )
-        return not ( ent:IsPlayer() or ent:IsNPC() )
+        return true
     end,
 
     MenuOpen = function( _, menu, ent )
